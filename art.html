@@ -1,0 +1,680 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ART</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Cairo',sans-serif;
+    }
+
+    body{
+      background:#040404;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    .background{
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top left, rgba(168,85,247,.32), transparent 25%),
+      radial-gradient(circle at top right, rgba(139,92,246,.28), transparent 30%),
+      radial-gradient(circle at bottom center, rgba(168,85,247,.15), transparent 35%),
+      linear-gradient(to bottom,#040404,#090909);
+      z-index:-3;
+    }
+
+    .orb1,.orb2{
+      position:fixed;
+      border-radius:999px;
+      filter:blur(140px);
+      z-index:-2;
+    }
+
+    .orb1{
+      width:500px;
+      height:500px;
+      background:#7c3aed;
+      left:-120px;
+      top:-100px;
+      opacity:.28;
+    }
+
+    .orb2{
+      width:450px;
+      height:450px;
+      background:#9333ea;
+      right:-100px;
+      top:100px;
+      opacity:.22;
+    }
+
+    .glass{
+      background:rgba(255,255,255,.045);
+      backdrop-filter:blur(24px);
+      -webkit-backdrop-filter:blur(24px);
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.08),
+      inset 0 0 25px rgba(255,255,255,.03),
+      0 10px 35px rgba(168,85,247,.10);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .glass::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      padding:1px;
+      background:linear-gradient(135deg,rgba(255,255,255,.20),transparent 30%,rgba(168,85,247,.15));
+      -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor;
+      mask-composite:exclude;
+      pointer-events:none;
+    }
+
+    .glass::after{
+      content:'';
+      position:absolute;
+      top:0;
+      left:-120%;
+      width:60%;
+      height:100%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);
+      transform:skewX(-25deg);
+      transition:1s;
+    }
+
+    .glass:hover::after{
+      left:160%;
+    }
+
+    .hero-card{
+      max-width:1100px;
+      margin:auto;
+      border-radius:45px;
+      padding:55px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-card::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 45%);
+      pointer-events:none;
+    }
+
+    .btn{
+      padding:16px 34px;
+      border-radius:20px;
+      background:linear-gradient(135deg,rgba(147,51,234,.95),rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:
+      0 0 22px rgba(168,85,247,.18),
+      inset 0 1px 1px rgba(255,255,255,.08);
+      transition:.35s ease;
+      position:relative;
+      overflow:hidden;
+      text-decoration:none;
+      color:white;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .btn::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      padding:1px;
+      background:linear-gradient(135deg,rgba(255,255,255,.25),transparent 35%,rgba(168,85,247,.35));
+      -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor;
+      mask-composite:exclude;
+      pointer-events:none;
+    }
+
+    .btn:hover{
+      transform:translateY(-4px) scale(1.02);
+      box-shadow:0 0 35px rgba(168,85,247,.30);
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:58px;
+      font-weight:900;
+      color:#c084fc;
+      margin-bottom:18px;
+    }
+
+    .section-sub{
+      text-align:center;
+      color:#9ca3af;
+      margin-bottom:60px;
+    }
+
+    .card{
+      border-radius:38px;
+      padding:38px;
+      transition:.45s ease;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 50%);
+      pointer-events:none;
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.02);
+      box-shadow:0 0 45px rgba(168,85,247,.20);
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 0 35px rgba(168,85,247,.18);
+    }
+
+    nav a{
+      transition:.3s;
+      text-decoration:none;
+      color:#d1d5db;
+      position:relative;
+      font-weight:600;
+    }
+
+    nav a::after{
+      content:'';
+      position:absolute;
+      left:50%;
+      bottom:-8px;
+      width:0%;
+      height:2px;
+      background:#c084fc;
+      transition:.35s ease;
+      transform:translateX(-50%);
+      border-radius:999px;
+    }
+
+    nav a:hover::after{
+      width:100%;
+    }
+
+    nav a:hover{
+      color:#d8b4fe;
+    }
+  </style></head>
+<body><div class="background"></div>
+<div class="blur1"></div>
+<div class="blur2"></div><header class="fixed top-0 left-0 w-full z-50 p-6">
+  <div class="glass max-w-6xl mx-auto rounded-[28px] px-10 py-5 flex items-center justify-between backdrop-blur-xl"><div class="flex items-center gap-4">
+  <div class="w-11 h-11 rounded-2xl glass flex items-center justify-center text-sm text-gray-400">
+    <img src="logo.jpg" class="w-full h-full object-cover">
+  </div>
+
+  <div>
+    <h1 class="text-2xl font-black text-purple-400">ART</h1>
+    <p class="text-xs text-gray-400">Creative Studio</p>
+  </div>
+</div>
+
+<nav class="hidden md:flex gap-8 text-sm items-center">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#feedback">Feedback</a>
+  <a href="#order">Order</a>
+</nav>
+
+  </div>
+</header><section id="home" class="min-h-screen flex items-center justify-center px-6 pt-40 pb-20">
+  <div class="hero-card glass grid lg:grid-cols-2 gap-14 items-center w-full"><div class="text-center lg:text-right relative z-10">
+
+  <p class="text-purple-300 tracking-[6px] uppercase text-sm mb-6">
+    Creative Experience
+  </p>
+
+  <h1 class="text-7xl font-black leading-tight">
+    ART
+    <br>
+    <span class="text-purple-400">الخيار الأمثل</span>
+  </h1>
+
+  <p class="text-gray-300 leading-[45px] mt-10 text-xl max-w-2xl mx-auto lg:mx-0">
+    مرحبا بك في ارت.
+    <br><br>
+    في عالمٍ تُرسم فيه الأفكار وتُصنع فيه التفاصيل بروح فنية، يأتي ART ليجمع الإبداع بكل أشكاله؛ من التصميم الجرافيكي والمونتاج إلى التصوير والفنون البصرية.
+    <br><br>
+    هنا يتحول الخيال إلى أعمال تنبض بالاحتراف، ويجتمع المبدعون لصناعة فن يترك أثرًا لا يُنسى.
+  </p>
+
+  <div class="flex gap-5 mt-14 justify-center lg:justify-start flex-wrap">
+    <a href="#order" class="btn text-white font-semibold tracking-wide">Start Project</a>
+    <a href="#about" class="glass px-8 py-4 rounded-[18px] border border-white/10 hover:shadow-[0_0_30px_rgba(168,85,247,.18)] transition duration-300">About Me</a>
+  </div>
+</div>
+
+<div class="glass rounded-[45px] h-[560px] border border-white/10 shadow-[0_0_60px_rgba(168,85,247,.12)] flex items-center justify-center relative overflow-hidden text-gray-500 text-2xl">
+  <div class="absolute w-[340px] h-[340px] rounded-full bg-purple-500/20 blur-[100px]"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+  <div class="relative z-10 text-center">
+    <div class="text-5xl font-black text-purple-400 mb-4">ART</div>
+    <p class="text-gray-400 text-lg"></div>
+  <div class="absolute bottom-10 left-10 z-10">
+    <p class="text-gray-300 text-lg">Creative Visual Experience</p>
+  </div></p>
+  </div>
+</div>
+
+  </div>
+</section><section id="services" class="px-6 py-28">
+  <div class="max-w-7xl mx-auto"><div class="text-center mb-16">
+  <h2 class="section-title">Services</h2>
+  <p class="section-sub">Professional visual solutions with premium artistic direction</p>
+</div>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+
+  <div class="glass card duration-300">
+    <h3 class="text-2xl font-bold mb-4">Graphic Design</h3>
+    <p class="text-gray-400 leading-8">Modern creative visual designs.</p>
+  </div>
+
+  <div class="glass card duration-300">
+    <h3 class="text-2xl font-bold mb-4">Video Editing</h3>
+    <p class="text-gray-400 leading-8">Professional montage and editing.</p>
+  </div>
+
+  <div class="glass card duration-300">
+    <h3 class="text-2xl font-bold mb-4">Photography</h3>
+    <p class="text-gray-400 leading-8">Visual photography and media.</p>
+  </div>
+
+  <div class="glass card duration-300">
+    <h3 class="text-2xl font-bold mb-4">Brand Identity</h3>
+    <p class="text-gray-400 leading-8">Luxury identity and branding.</p>
+  </div>
+
+</div>
+
+  </div>
+</section><section class="px-6 py-28" id="portfolio">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="section-title">Portfolio</h2>
+    <p class="section-sub">Selected creative visual projects</p><div class="grid md:grid-cols-2 lg:grid-cols-3 gap-9">
+
+  <div class="glass card h-[260px] relative overflow-hidden flex items-end p-8">
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-purple-500/10"></div>
+    <div class="absolute w-[250px] h-[250px] bg-purple-500/20 rounded-full blur-[90px]"></div>
+    <div class="relative z-10">
+      <h3 class="text-3xl font-bold mb-3">Visual Identity</h3>
+      <p class="text-gray-400">Luxury branding presentation</p>
+    </div>
+  </div>
+
+  <div class="glass card h-[260px] relative overflow-hidden flex items-end p-8">
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-purple-500/10"></div>
+    <div class="absolute w-[250px] h-[250px] bg-violet-500/20 rounded-full blur-[90px]"></div>
+    <div class="relative z-10">
+      <h3 class="text-3xl font-bold mb-3">Video Editing</h3>
+      <p class="text-gray-400">Cinematic montage experience</p>
+    </div>
+  </div>
+
+  <div class="glass card h-[260px] relative overflow-hidden flex items-end p-8">
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-purple-500/10"></div>
+    <div class="absolute w-[250px] h-[250px] bg-fuchsia-500/20 rounded-full blur-[90px]"></div>
+    <div class="relative z-10">
+      <h3 class="text-3xl font-bold mb-3">Photography</h3>
+      <p class="text-gray-400">Modern artistic photography</p>
+    </div>
+  </div>
+
+</div>
+
+  </div>
+</section><section id="feedback" class="px-6 py-28">
+  <div class="max-w-5xl mx-auto glass rounded-[42px] p-12 relative overflow-hidden"><div class="absolute w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-[120px] top-[-100px] right-[-100px]"></div>
+
+<h2 class="section-title">Feedback</h2>
+<p class="section-sub">Send your opinion and rating</p>
+
+<form class="space-y-6 relative z-10">
+
+  <input type="text" placeholder="Discord Username" class="glass w-full rounded-[20px] p-5 bg-transparent outline-none border-none text-white placeholder:text-gray-500">
+
+  <select class="glass w-full rounded-[20px] p-5 bg-[#111] outline-none border-none text-white">
+    <option>5 Stars</option>
+    <option>4 Stars</option>
+    <option>3 Stars</option>
+  </select>
+
+  <textarea rows="6" placeholder="Write your feedback" class="glass w-full rounded-[20px] p-5 bg-transparent outline-none border-none resize-none text-white placeholder:text-gray-500"></textarea>
+
+  <button class="btn w-full text-white font-semibold">Send Feedback</button>
+
+</form>
+
+  </div>
+</section><section id="order" class="px-6 py-28">
+  <div class="max-w-6xl mx-auto glass rounded-[45px] p-12 overflow-hidden relative"><div class="absolute w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[150px] left-[-120px] bottom-[-120px]"></div>
+
+<h2 class="section-title">Order Design</h2>
+<p class="section-sub">Send your project directly to Discord Webhook</p>
+
+<div class="grid lg:grid-cols-2 gap-10 relative z-10">
+
+  <form class="space-y-6">
+
+    <input type="text" placeholder="Discord Username" class="glass w-full rounded-[20px] p-5 bg-transparent outline-none border-none text-white placeholder:text-gray-500">
+
+    <input type="number" placeholder="Budget" class="glass w-full rounded-[20px] p-5 bg-transparent outline-none border-none text-white placeholder:text-gray-500">
+
+    <select class="glass w-full rounded-[20px] p-5 bg-[#111] outline-none border-none text-white">
+      <option>Choose Package</option>
+      <option>Basic</option>
+      <option>Premium</option>
+      <option>Ultimate</option>
+    </select>
+
+    <input type="file" class="glass w-full rounded-2xl p-5 bg-transparent outline-none">
+
+    <textarea rows="7" placeholder="Project Description" class="glass w-full rounded-[20px] p-5 bg-transparent outline-none border-none resize-none text-white placeholder:text-gray-500"></textarea>
+
+    <button class="btn w-full text-white font-semibold">Send Request</button>
+
+  </form>
+
+  <div class="space-y-6">
+
+    </div>
+
+    
+
+  </div>
+
+</div>
+
+  </div>
+</section><footer class="px-6 pb-10">
+  <div class="glass rounded-[35px] max-w-7xl mx-auto p-8 flex flex-col lg:flex-row items-center justify-between gap-5"><div>
+  <h2 class="text-3xl font-black text-purple-400">ART</h2>
+  <p class="text-gray-400 mt-2">Creative Visual Identity</p>
+</div>
+
+<div class="flex gap-4">
+  <a href="https://discord.gg/JPQ7GpXTBj" target="_blank" class="btn">Discord</a>
+  
+</div>
+
+  </div>
+</footer><script>
+
+const WEBHOOK_URL = 'https://discord.com/api/webhooks/1466920383054745693/gZUfxdkJjJjKkGx1SiccOb_MJaURwnlIfSgZbs4Q6FIvdu8HTPky_Q8IrsZVBwwJbS2i';
+
+const feedbackCooldown = 86400000;
+const orderCooldown = 86400000;
+
+function showNotification(text,type='success'){
+  const box = document.createElement('div');
+
+  box.innerText = text;
+  box.style.position = 'fixed';
+  box.style.bottom = '30px';
+  box.style.right = '30px';
+  box.style.padding = '18px 28px';
+  box.style.borderRadius = '20px';
+  box.style.background = type === 'success'
+  ? 'rgba(168,85,247,.18)'
+  : 'rgba(255,80,80,.18)';
+
+  box.style.backdropFilter = 'blur(18px)';
+  box.style.border = '1px solid rgba(255,255,255,.08)';
+  box.style.color = 'white';
+  box.style.zIndex = '999999';
+  box.style.boxShadow = '0 0 30px rgba(168,85,247,.25)';
+
+  document.body.appendChild(box);
+
+  setTimeout(()=>{
+    box.remove();
+  },4000)
+}
+
+async function sendWebhook(data){
+  try{
+
+    await fetch(WEBHOOK_URL,{ 
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json'
+      },
+      body:JSON.stringify({
+        embeds:[{
+          title:data.title,
+          description:data.description,
+          color:10181046,
+          footer:{
+            text:'ART Website'
+          },
+          timestamp:new Date(),
+          fields:data.fields
+        }]
+      })
+    })
+
+    showNotification('Successfully Sent');
+
+  }catch(err){
+    showNotification('Webhook Error','error');
+  }
+}
+
+const feedbackForm = document.querySelector('#feedback form');
+
+if(feedbackForm){
+  feedbackForm.addEventListener('submit',async(e)=>{
+    e.preventDefault();
+
+    const last = localStorage.getItem('feedbackCooldown');
+
+    if(last && Date.now() - Number(last) < feedbackCooldown){
+      showNotification('You must wait 24H before sending again','error');
+      return;
+    }
+
+    const username = feedbackForm.querySelector('input').value;
+    const rating = feedbackForm.querySelector('select').value;
+    const message = feedbackForm.querySelector('textarea').value;
+
+    await sendWebhook({
+      title:'New Feedback',
+      description:'New feedback sent from ART website',
+      fields:[
+        {
+          name:'Discord Username',
+          value:username || 'Unknown'
+        },
+        {
+          name:'Rating',
+          value:rating
+        },
+        {
+          name:'Message',
+          value:message || 'No Message'
+        }
+      ]
+    })
+
+    localStorage.setItem('feedbackCooldown',Date.now());
+
+    feedbackForm.reset();
+  })
+}
+
+const orderForm = document.querySelector('#order form');
+
+if(orderForm){
+  orderForm.addEventListener('submit',async(e)=>{
+    e.preventDefault();
+
+    const last = localStorage.getItem('orderCooldown');
+
+    if(last && Date.now() - Number(last) < orderCooldown){
+      showNotification('You must wait 24H before sending another order','error');
+      return;
+    }
+
+    const inputs = orderForm.querySelectorAll('input');
+
+    const username = inputs[0].value;
+    const budget = inputs[1].value;
+    const packageType = orderForm.querySelector('select').value;
+    const description = orderForm.querySelector('textarea').value;
+
+    await sendWebhook({
+      title:'New Design Order',
+      description:'New project request from ART website',
+      fields:[
+        {
+          name:'Discord Username',
+          value:username || 'Unknown'
+        },
+        {
+          name:'Budget',
+          value:budget || 'Unknown'
+        },
+        {
+          name:'Package',
+          value:packageType
+        },
+        {
+          name:'Description',
+          value:description || 'No Description'
+        }
+      ]
+    })
+
+    localStorage.setItem('orderCooldown',Date.now());
+
+    orderForm.reset();
+  })
+}
+
+const newsContainer = document.querySelector('#news .grid');
+
+const localNews = JSON.parse(localStorage.getItem('artNews')) || [];
+
+function renderNews(){
+  if(!newsContainer) return;
+
+  newsContainer.innerHTML = '';
+
+  localNews.slice(0,3).forEach(news=>{
+    const card = document.createElement('div');
+
+    card.className = 'glass card';
+
+    card.innerHTML = `
+      <p class="text-purple-300 text-sm">${news.date}</p>
+      <h3 class="text-2xl font-bold mt-4 mb-4">${news.title}</h3>
+      <p class="text-gray-400 leading-8">${news.description}</p>
+    `;
+
+    newsContainer.appendChild(card);
+  })
+}
+
+renderNews();
+
+const reveal = document.querySelectorAll('.card,.glass');
+
+function revealElements(){
+  reveal.forEach(el=>{
+    const top = el.getBoundingClientRect().top;
+
+    if(top < window.innerHeight - 60){
+      el.style.opacity='1';
+      el.style.transform='translateY(0px)';
+    }
+  })
+}
+
+window.addEventListener('scroll',revealElements);
+
+reveal.forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(70px)';
+  el.style.transition='all .8s cubic-bezier(.2,.8,.2,1)';
+})
+
+revealElements();
+
+const cursor = document.createElement('div');
+
+cursor.style.width='20px';
+cursor.style.height='20px';
+cursor.style.borderRadius='999px';
+cursor.style.position='fixed';
+cursor.style.pointerEvents='none';
+cursor.style.background='rgba(168,85,247,.95)';
+cursor.style.boxShadow='0 0 40px rgba(168,85,247,.95)';
+cursor.style.zIndex='9999';
+cursor.style.mixBlendMode='screen';
+
+document.body.appendChild(cursor);
+
+window.addEventListener('mousemove',(e)=>{
+  cursor.style.left=e.clientX-10+'px';
+  cursor.style.top=e.clientY-10+'px';
+})
+
+for(let i=0;i<25;i++){
+  const p=document.createElement('span');
+
+  p.style.position='fixed';
+  p.style.width=Math.random()*4+2+'px';
+  p.style.height=p.style.width;
+  p.style.background='rgba(168,85,247,.5)';
+  p.style.borderRadius='999px';
+  p.style.left=Math.random()*100+'vw';
+  p.style.top=Math.random()*100+'vh';
+  p.style.boxShadow='0 0 20px rgba(168,85,247,.6)';
+  p.style.animation=`float ${Math.random()*10+10}s linear infinite`;
+
+  document.body.appendChild(p);
+}
+
+const style=document.createElement('style');
+
+style.innerHTML=`
+@keyframes float{
+0%{transform:translateY(0px)}
+50%{transform:translateY(-40px)}
+100%{transform:translateY(0px)}
+}
+`;
+
+document.head.appendChild(style);
+
+</script></body>
+</html>
